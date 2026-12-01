@@ -1,20 +1,31 @@
 # What is the goal of workflow
 # When someone changes the code. The linter will check if the syntax, format, indentation (linting) of code is correct or not.
+# Goal: Whenever Python code is pushed, Ruff checks its linting and formatting.
 
-name: Auto linter
+name: Auto Linter
 
 on:
   push:
-    paths: (*.py)
+    paths: "*.py"
 
 jobs:
   code:
     runs-on: ubuntu-latest
+
     steps:
-      # This step will automatically clone the code of the current branch into he runner.
-      # Can use clone command but that will clone the whole repo, clone is not a good choice.
-      - name: Checkout/Clone the code
+      # This step checks out the current branch code into the runner.
+      # It automatically handles repository checkout and authentication, so we don't need to use git clone manually.
+      - name: Checkout/Clone the Code
         uses: actions/checkout@v7
-      # This step will install the linting tool.
+
+      # Install the Ruff linting tool.
       - name: Install Linter
         run: pip install ruff
+
+      # Checks python code quality issues, such as unused imports, undefined variables, and common coding mistakes.
+      - name: Run Linter
+        run: ruff check .
+
+      # Checks whether Python code follows Ruff's formatting rules, such as indentation, spacing, and line formatting.
+      - name: Check Formatting
+        run: ruff format --check .
