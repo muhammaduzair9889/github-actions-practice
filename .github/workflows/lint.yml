@@ -18,6 +18,12 @@ jobs:
       - name: Checkout/Clone the Code
         uses: actions/checkout@v7
 
+      # This step will install python.
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+
       # Install the Ruff linting tool.
       - name: Install Linter
         run: pip install ruff
