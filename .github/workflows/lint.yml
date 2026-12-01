@@ -21,3 +21,7 @@ jobs:
       # Install the Ruff linting tool.
       - name: Install Linter
         run: pip install ruff
+
+      # Checks python code quality issues, such as unused imports, undefined variables, and common coding mistakes.
+      - name: Run Linter
+        run: ruff check .
