@@ -1,0 +1,29 @@
+# workflow (no indentation required for naming the workflow)
+name: Hello
+
+# On tells when the workflow should run ( Give indentation by TAP)
+on:
+  workflow_dispatch: 
+
+# Jobs tell what the workflow should do, there can be one or more than one jobs, hence we write jobs.
+jobs:
+  # 1st job (Give indentation)
+  say-hello:
+    # Create ephermal container with ubuntu running (An ephemeral container is a temporary container created for a specific task and removed when the task is completed).
+    runs-on: ubuntu-latest
+    # The ephermal container will have steps to execute, name those steps and use run: run has the command.
+    steps:
+      - name: Say hello to everyone
+        run: echo "hello"
+
+# Workflow
+# Should have name
+
+# Jobs
+# Should be inside the workflow
+
+# Steps
+# Should be inside the jobs
+
+# Actions
+# Should be inside the steps
